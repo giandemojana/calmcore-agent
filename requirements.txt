@@ -1,0 +1,2 @@
+# No external dependencies required for this deterministic prototype.
+# Uses standard library (Python 3.9+)

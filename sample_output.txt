@@ -1,0 +1,105 @@
+
+==================================================
+SCENARIO 1 EXECUTION
+==================================================
+
+--- LANGGRAPH-INSPIRED DECISION LOG ---
+[Threshold/Safety Agent] Evaluated weak signals and action thresholds. system_mode = NORMAL_MODE.
+[Dry Bay Agent] Grid active. BESS syncing. LoRaWAN on standby.
+[Wet Bay Agent] PHYSICAL API EXECUTION: Smart Diverter Valve set to 'C2_TO_WC_AND_DWHR'.
+[Comfort Preservation Agent] High demand detected. Venturi modulation, DWHR and pressure stabilization active. Ambient reassurance cue enabled. Primary draw kept within the 50L boundary without user-facing restriction.
+[Mesh Agent] Mesh sharing idle during non-event modes.
+[Readability Agent] System state is readable. Emergency packet remains on standby.
+
+--- RESIDENT VIEW (ZERO-UI) ---
+No intrusive notification.
+A soft ambient reassurance cue confirms that comfort optimization is active.
+Water and thermal comfort are optimized in the background.
+Shower comfort is preserved through invisible optimization: Venturi modulation, DWHR and pressure stabilization.
+The resident does not need to check an app.
+RULE: The agent does not ration comfort. It preserves abundance through invisible optimization.
+
+--- ADMIN / TECHNICAL VIEW ---
+System Mode: NORMAL_MODE
+Current domestic primary draw: 30L
+Valve Route: C2_TO_WC_AND_DWHR
+LoRaWAN Status: STANDBY
+C1 Rainwater Reserve: 450L
+C2 Treated Greywater Reserve: 120L
+Ambient cue: enabled (visual / acoustic / haptic depending on resident accessibility settings).
+Note: performance values are simulated placeholders for demonstration, not measured field data.
+
+--- RESPONDER-READY VIEW ---
+STATUS: NORMAL_MODE. No external threats detected.
+==================================================
+
+
+==================================================
+SCENARIO 2 EXECUTION
+==================================================
+
+--- LANGGRAPH-INSPIRED DECISION LOG ---
+[Threshold/Safety Agent] Evaluated weak signals and action thresholds. system_mode = STRESS_MODE.
+[Dry Bay Agent] Grid active. BESS syncing. LoRaWAN on standby.
+[Wet Bay Agent] Halting surface irrigation. PHYSICAL API EXECUTION: Smart Diverter Valve set to 'C2_TO_SUBSURFACE'.
+[Comfort Preservation Agent] Guardrail check passed: indoor flow reduction prevented. Greywater volumetric reuse maximized to preserve comfort.
+[Mesh Agent] Mesh sharing idle during non-event modes.
+[Readability Agent] System state is readable. Emergency packet remains on standby.
+
+--- RESIDENT VIEW (ZERO-UI) ---
+Heat stress mode active.
+CalmCORE has adjusted water routing in the background.
+No household restriction is required. Comfort is preserved while reserves are protected.
+
+--- ADMIN / TECHNICAL VIEW ---
+System Mode: STRESS_MODE
+Current domestic primary draw: 45L
+Valve Route: C2_TO_SUBSURFACE
+LoRaWAN Status: STANDBY
+C1 Rainwater Reserve: 100L
+C2 Treated Greywater Reserve: 120L
+Note: performance values are simulated placeholders for demonstration, not measured field data.
+
+--- RESPONDER-READY VIEW ---
+STATUS: STRESS_MODE. No external threats detected.
+==================================================
+
+
+==================================================
+SCENARIO 3 EXECUTION
+==================================================
+
+--- LANGGRAPH-INSPIRED DECISION LOG ---
+[Threshold/Safety Agent] Evaluated weak signals and action thresholds. system_mode = EVENT_MODE.
+[Dry Bay Agent] Islanding initiated. PHYSICAL API EXECUTION: BESS load profile adjusted to 'CRITICAL_ONLY'. LoRaWAN prioritized.
+[Wet Bay Agent] PHYSICAL API EXECUTION: Smart Diverter Valve set to 'LOCK_C1_FOR_MISTING'. PHYSICAL API EXECUTION: Active Misting initiated for 120 minutes.
+[Comfort Preservation Agent] Emergency protocol active. Everyday comfort optimization is paused in favor of life-safety guardrails.
+[Mesh Agent] Scanning LoRaWAN. Community Virtual Basin shareable surplus above protected reserve: 250L.
+[Readability Agent] Emergency Readability Packet generated and ready to be shared through authorized channels.
+
+--- RESIDENT VIEW (ZERO-UI) ---
+Protection mode active.
+The building is preparing itself for wildfire conditions.
+Emergency information is ready for authorized responders. Stay safe.
+
+--- ADMIN / TECHNICAL VIEW ---
+System Mode: EVENT_MODE
+Current domestic primary draw: 0L
+Pre-wet action: Active Misting enabled; domestic draw is reported separately from emergency water routing.
+Valve Route: LOCKED
+LoRaWAN Status: ONLINE
+C1 Rainwater Reserve: 450L
+C2 Treated Greywater Reserve: 120L
+Mesh shareable surplus above protected reserve: 250L
+
+--- RESPONDER-READY VIEW ---
+=== CALMCORE EMERGENCY READABILITY PACKET ===
+MODE: EVENT_MODE
+WATER RESERVES (ON-SITE): C1=450L, C2=120L
+SHAREABLE MESH SURPLUS ABOVE PROTECTED RESERVE: 250L
+ACCESS: Access status: gate locked/unlocked; lockbox or authorized access instructions available. Vehicle access: limited driveway width; responder packet flags constraint.
+SYSTEM MAP PLACEHOLDERS: FDC / pump / shutoff / routing node locations to be configured by site owner.
+RULE: The agent does not act as a firefighter. It makes the building readable to firefighters.
+*DISCLAIMER: This data reflects automated on-site resilience measures. This system does not replace tactical Fire Department operations or assure fire suppression.*
+==================================================
+
